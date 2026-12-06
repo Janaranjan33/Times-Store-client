@@ -1,4 +1,8 @@
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+// In development, keep requests same-origin so Vite's /api proxy targets the
+// local Express server. Production builds use the deployed API origin.
+const apiBaseUrl = import.meta.env.DEV
+  ? ''
+  : (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 export async function api(path, options = {}) {
   const response = await fetch(`${apiBaseUrl}/api${path}`, {
