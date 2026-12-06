@@ -1,0 +1,120 @@
+:root {
+  --ink: #172c3a;
+  --muted: #65727b;
+  --paper: #f7f5ef;
+  --line: #dedbd1;
+  --olive: #a47d47;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Manrope', 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body { color: var(--ink); background: var(--paper); font-size: 15px; }
+.announcement { background: #142a39; font-size: 11px; }
+.site-header { background: #fbfaf6; border-bottom-color: #dedbd1; }
+.main-nav button, .main-nav a { color: #4a5a63; font-size: 13px; }
+.main-nav button:hover, .main-nav a:hover, .main-nav button.nav-active { color: #a47d47; }
+.header-actions .account-button, .bag-button { color: #233946; font-size: 13px; }
+.bag-count { border-color: #b9a27d; font-size: 11px; }
+.button-dark { background: #172c3a; color: #fff; }
+.button-dark:hover { background: #244354; }
+.hero-copy p, .section-aside, .story-copy p { color: #58666d; }
+.eyebrow { color: #8a704b; }
+.product-info h3 { color: #1d303b; font-size: 15px; }
+.product-info p { color: #66727a; font-size: 12px; }
+.product-price { color: #1d303b; font-size: 15px; }
+.product-badge { background: #172c3a; color: #fff; }
+.quick-add, .quick-buy { font-size: 12px; }
+.filter-tabs button, .item-count { font-size: 12px; }
+.promise-strip { color: #31434b; background: #ece9df; }
+.collection-section { background: #efede5; }
+.site-footer { background: #142a39; color: #f6f3ea; }
+.newsletter-section { background: #e8e4d9; }
+.toast { background: #172c3a; }
+.profile-field span, .profile-field strong, .profile-order-row, .profile-orders-empty p,
+.admin-content, .admin-sidebar, .auth-form input, .auth-form textarea,
+.inner-page-heading p, .cart-item-main p, .order-summary p { font-size: max(12px, 1em); }
+.auth-form input, .auth-form textarea { font-size: 14px; }
+.profile-field span { font-size: 12px; }
+.profile-field strong, .profile-order-row { font-size: 13px; }
+.admin-content { font-size: 14px; }
+.admin-content .admin-panel p, .admin-content .admin-heading-row p { color: #66727a; }
+.brand-lockup { display: inline-flex; align-items: center; gap: 9px; color: #172c3a; white-space: nowrap; }
+.brand-symbol { flex: none; width: 34px; height: 34px; color: #a47d47; }
+.brand-name { font-family: var(--sans); font-size: 20px; font-weight: 700; letter-spacing: -.065em; }
+.footer-wordmark .brand-lockup { color: #f6f3ea; }
+.footer-wordmark .brand-symbol { color: #d0ad75; }
+.auth-wordmark .brand-lockup { color: #f6f3ea; }
+.auth-wordmark .brand-symbol { color: #d0ad75; }
+.auth-wordmark .brand-name { font-size: 20px; }
+
+.payment-page { padding-bottom: 88px; }
+.payment-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .75fr); gap: 28px; max-width: 1120px; margin: 0 auto; padding: 12px 28px 0; }
+.payment-form { display: grid; gap: 16px; min-width: 0; }
+.payment-panel, .payment-summary { border: 1px solid var(--line); background: #fffefa; padding: 24px; }
+.payment-step { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.payment-step > span { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #ccb98f; border-radius: 50%; color: #947044; font-size: 12px; }
+.payment-step h2, .payment-summary h2 { margin: 0 0 4px; font: 500 22px var(--serif); color: var(--ink); }
+.payment-step p { margin: 0; color: var(--muted); font-size: 13px; }
+.payment-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.payment-panel textarea { display: block; width: 100%; min-height: 105px; padding: 13px 14px; resize: vertical; border: 1px solid #d8d4ca; border-radius: 2px; color: var(--ink); background: #fff; font-size: 14px; line-height: 1.55; }
+.payment-recipient { display: flex; flex-wrap: wrap; gap: 7px 14px; padding-top: 11px; color: #68757b; font-size: 12px; }
+.payment-method { display: flex; align-items: center; gap: 13px; padding: 15px; border: 1px solid #b49a6c; background: #f8f5ed; cursor: default; }
+.payment-method input { accent-color: #172c3a; }
+.payment-method-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #172c3a; color: #f6f3ea; font-size: 15px; }
+.payment-method > span:nth-of-type(2) { display: grid; gap: 4px; flex: 1; }
+.payment-method strong { font-size: 14px; }
+.payment-method small, .payment-unavailable small { color: #727c80; font-size: 12px; }
+.payment-selected-mark { color: #8a6b3e; }
+.payment-unavailable { display: flex; justify-content: space-between; gap: 12px; padding: 14px 2px 0; color: #8a8d8b; font-size: 13px; }
+.payment-error { padding: 12px 14px; border: 1px solid #e6c3b9; background: #fbf0ed; color: #934e3e; font-size: 13px; }
+.payment-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.payment-form-actions .button { min-height: 48px; font-size: 13px; }
+.payment-summary { align-self: start; }
+.payment-summary h2 { margin: 9px 0 18px; }
+.payment-summary-items { display: grid; gap: 12px; padding: 0 0 17px; border-bottom: 1px solid var(--line); }
+.payment-summary-item { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; align-items: center; gap: 11px; }
+.payment-summary-item img { width: 52px; height: 58px; object-fit: cover; background: #efede6; }
+.payment-summary-item span { display: grid; gap: 4px; min-width: 0; }
+.payment-summary-item strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.payment-summary-item small { color: var(--muted); font-size: 11px; }
+.payment-summary-item b { font-size: 12px; font-weight: 600; }
+.payment-summary-line, .payment-summary-total { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; color: #637078; font-size: 13px; }
+.payment-summary-line strong { color: var(--ink); font-weight: 600; }
+.payment-summary-total { margin-top: 14px; padding: 16px 0 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 14px; }
+.payment-summary p { margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.order-confirmation { min-height: 62vh; display: grid; place-items: center; padding: 48px 20px 80px; }
+.confirmation-card { width: min(100%, 650px); padding: clamp(28px, 6vw, 56px); border: 1px solid var(--line); background: #fffefa; text-align: center; }
+.confirmation-check { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 22px; border: 1px solid #a7ae8f; border-radius: 50%; color: #5d704c; font-size: 22px; }
+.confirmation-card h1 { margin: 13px 0 9px; font: 400 clamp(35px, 6vw, 52px) var(--serif); color: var(--ink); }
+.confirmation-card h1 em { color: #a47d47; }
+.confirmation-card > p { margin: 0; color: var(--muted); font-size: 14px; }
+.confirmation-receipt { display: grid; gap: 0; margin: 27px 0; border-top: 1px solid var(--line); text-align: left; }
+.confirmation-receipt span { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.confirmation-receipt strong { color: var(--ink); font-weight: 600; text-align: right; }
+.confirmation-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 18px; }
+.confirmation-actions .button { min-height: 46px; font-size: 13px; }
+
+@media (max-width: 900px) {
+  .main-nav button, .main-nav a { font-size: 12px; }
+}
+
+@media (max-width: 640px) {
+  .announcement { font-size: 9px; }
+  .main-nav button { font-size: 14px; }
+  .account-button { font-size: 12px; }
+  .inner-page-heading p { font-size: 13px; }
+  .product-info h3, .product-price { font-size: 14px; }
+  .product-info p { font-size: 12px; }
+  .brand-symbol { width: 29px; height: 29px; }
+  .brand-name { font-size: 17px; }
+  .wordmark { justify-self: center; }
+  .payment-layout { grid-template-columns: 1fr; gap: 14px; padding: 0 16px; }
+  .payment-panel, .payment-summary { padding: 18px; }
+  .payment-form-actions { align-items: stretch; flex-direction: column-reverse; }
+  .payment-form-actions .button { justify-content: center; }
+  .payment-form-actions .text-link { align-self: flex-start; }
+  .payment-unavailable { flex-direction: column; gap: 5px; }
+  .confirmation-receipt span { font-size: 12px; }
+}
