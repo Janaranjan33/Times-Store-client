@@ -118,3 +118,33 @@ body { color: var(--ink); background: var(--paper); font-size: 15px; }
   .payment-unavailable { flex-direction: column; gap: 5px; }
   .confirmation-receipt span { font-size: 12px; }
 }
+
+/* Auth, delivery and checkout form details */
+.password-input-wrap { position: relative; display: flex; align-items: center; }
+.auth-form .password-input-wrap input { padding-right: 48px; }
+.password-visibility { position: absolute; right: 8px; top: 50%; display: grid; place-items: center; width: 34px; height: 34px; transform: translateY(-50%); border: 0; border-radius: 50%; background: transparent; color: #69736d; cursor: pointer; }
+.password-visibility:hover, .password-visibility:focus-visible { background: #f1f0eb; color: var(--ink); outline: none; }
+.password-visibility svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.auth-address-fieldset, .profile-address-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.auth-address-fieldset legend, .profile-address-fieldset legend { margin-bottom: 9px; color: #595c52; font-size: 12px; font-weight: 600; }
+.auth-address-fieldset legend .optional-label { font-size: 9px; }
+.address-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.address-field { display: grid; gap: 6px; min-width: 0; color: #595c52; font-size: 12px; font-weight: 600; }
+.address-field > span { display: flex; align-items: baseline; gap: 6px; }
+.address-field small { color: #96958b; font-size: 9px; font-weight: 500; letter-spacing: .06em; }
+.address-field input { box-sizing: border-box; min-width: 0; width: 100%; border: 1px solid #dedbd1; border-radius: 2px; padding: 11px 12px; background: #fff; color: var(--ink); font: 400 14px var(--sans); }
+.address-field input:focus { border-color: #8e927e; outline: none; box-shadow: 0 0 0 2px #777e6517; }
+.address-field input::placeholder { color: #a7a59b; }
+.auth-form .address-field input { padding: 10px 11px; font-size: 13px; }
+.payment-panel .address-field { font-size: 13px; }
+.payment-panel .address-field input { padding: 12px 13px; }
+.profile-address-fieldset { grid-column: 1 / -1; }
+.profile-address-fieldset .address-fields-grid { gap: 10px 14px; }
+.profile-edit-form .profile-address-fieldset + label { grid-column: 1; }
+.payment-panel .address-fields-grid { margin-bottom: 2px; }
+
+@media (max-width: 640px) {
+  .address-fields-grid { grid-template-columns: 1fr; gap: 10px; }
+  .profile-address-fieldset { grid-column: 1; }
+  .profile-edit-form .profile-address-fieldset + label { grid-column: 1; }
+}

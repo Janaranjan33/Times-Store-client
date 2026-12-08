@@ -1,6 +1,12 @@
-// In development, keep requests same-origin so Vite's /api proxy targets the
-// local Express server. Production builds use the deployed API origin.
-const apiBaseUrl = import.meta.env.DEV
+// Use the host's /api proxy both locally and on Vercel/Netlify. The production
+// proxy keeps the session cookie first-party in the browser, avoiding the
+// cross-site cookie restrictions that otherwise make authenticated checkout
+// appear signed out. Other hosts can still use VITE_API_BASE_URL directly.
+const hostname = typeof window === 'undefined' ? '' : window.location.hostname;
+const hasSameOriginApiProxy = import.meta.env.DEV
+  || hostname.endsWith('.vercel.app')
+  || hostname.endsWith('.netlify.app');
+const apiBaseUrl = hasSameOriginApiProxy
   ? ''
   : (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 

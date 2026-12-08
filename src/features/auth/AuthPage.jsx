@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { api } from '../../services/api.js';
 import BrandLogo from '../../components/BrandLogo.jsx';
+import AddressFields from './AddressFields.jsx';
+import { emptyAddress, formatAddress } from './address.js';
 
 export default function AuthPage({ onAuthenticated, onContinueShopping }) {
   const [mode, setMode] = useState('login');
-  const [fields, setFields] = useState({ name: '', email: '', password: '', address: '', contactNumber: '' });
+  const [fields, setFields] = useState({ ...emptyAddress, name: '', email: '', password: '', contactNumber: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const updateField = (event) => setFields((current) => ({ ...current, [event.target.name]: event.target.value }));
 
@@ -17,7 +20,7 @@ export default function AuthPage({ onAuthenticated, onContinueShopping }) {
     try {
       const payload = await api(`/auth/${mode === 'login' ? 'login' : 'register'}`, {
         method: 'POST',
-        body: JSON.stringify(mode === 'login' ? { email: fields.email, password: fields.password } : fields),
+        body: JSON.stringify(mode === 'login' ? { email: fields.email, password: fields.password } : { ...fields, address: formatAddress(fields) }),
       });
       onAuthenticated(payload.user);
     } catch (requestError) {
@@ -40,8 +43,8 @@ export default function AuthPage({ onAuthenticated, onContinueShopping }) {
         <form className="auth-form" onSubmit={submit}>
           {mode === 'register' && <label>Full name<input autoComplete="name" name="name" value={fields.name} onChange={updateField} required minLength={2} maxLength={100} placeholder="Your name" /></label>}
           <label>Email address<input autoComplete="email" name="email" type="email" value={fields.email} onChange={updateField} required maxLength={254} placeholder="you@example.com" /></label>
-          <label>Password<input autoComplete={mode === 'login' ? 'current-password' : 'new-password'} name="password" type="password" value={fields.password} onChange={updateField} required minLength={mode === 'register' ? 12 : undefined} maxLength={128} placeholder={mode === 'register' ? 'At least 12 characters' : 'Your password'} /></label>
-          {mode === 'register' && <><label>Address <span className="optional-label">OPTIONAL</span><textarea autoComplete="street-address" name="address" value={fields.address} onChange={updateField} maxLength={400} rows={2} placeholder="Street, city, postal code" /></label><label>Contact number <span className="optional-label">OPTIONAL</span><input autoComplete="tel" name="contactNumber" type="tel" value={fields.contactNumber} onChange={updateField} maxLength={32} placeholder="Your phone number" /></label></>}
+          <label>Password<div className="password-input-wrap"><input autoComplete={mode === 'login' ? 'current-password' : 'new-password'} name="password" type={showPassword ? 'text' : 'password'} value={fields.password} onChange={updateField} required minLength={mode === 'register' ? 12 : undefined} maxLength={128} placeholder={mode === 'register' ? 'At least 12 characters' : 'Your password'} /><button className="password-visibility" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.6" />{showPassword && <path d="m4 4 16 16" />}</svg></button></div></label>
+          {mode === 'register' && <><fieldset className="auth-address-fieldset"><legend>Delivery address <span className="optional-label">OPTIONAL</span></legend><AddressFields value={fields} onChange={updateField} /></fieldset><label>Contact number <span className="optional-label">OPTIONAL</span><input autoComplete="tel" name="contactNumber" type="tel" value={fields.contactNumber} onChange={updateField} maxLength={32} placeholder="Your phone number" /></label></>}
           {error && <div className="form-error" role="alert">{error}</div>}
           <button className="button button-dark auth-submit" type="submit" disabled={busy}>{busy ? 'One moment…' : mode === 'login' ? 'Sign in' : 'Create account'}<span>→</span></button>
         </form>
